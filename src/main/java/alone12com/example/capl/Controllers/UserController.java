@@ -1,0 +1,37 @@
+package alone12com.example.capl.Controllers;
+
+import alone12com.example.capl.Models.CreateRequests.UserRequest;
+import alone12com.example.capl.Models.User;
+import alone12com.example.capl.Services.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/capl/user")
+@CrossOrigin(origins = "*")
+public class UserController {
+
+    @Autowired
+    private UserService userService;
+
+    @PostMapping("/signUp")
+    public User signUp(@RequestBody UserRequest userRequest) {
+        return userService.signUp(userRequest);
+    }
+
+    @GetMapping("/signIn")
+    public User signIn(@RequestParam String userPhone, String userPassword){
+        return userService.signIn(userPhone,userPassword);
+    }
+    @GetMapping("/getUser/ById")
+    public User getUserByUserId(@RequestParam Integer userId){
+        return userService.getUserByUserId(userId);
+    }
+    @GetMapping("/listOf/User")
+    public List<User> getListOfUsers(){
+        return userService.getListOfUsers();
+
+    }
+}
